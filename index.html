@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b20">
+<title>Chinni | The Enchanted Time Museum</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root{
+  --gold:#f4d58d;
+  --cream:#fff4d9;
+  --purple:#a88cff;
+  --pink:#ffb6d7;
+  --bg:#100b20;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  overflow:hidden;
+  color:var(--cream);
+  background:
+    radial-gradient(ellipse at 15% 15%,#39235b 0%,transparent 38%),
+    radial-gradient(ellipse at 85% 85%,#29204d 0%,transparent 38%),
+    linear-gradient(135deg,#100b20,#17112b 55%,#0d1024);
+  font-family:'DM Sans',sans-serif;
+}
+#universe{
+  position:fixed;inset:0;overflow:hidden;pointer-events:none;
+}
+.star{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:#fff3c9;box-shadow:0 0 12px #fff;
+  animation:twinkle 2.5s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.5)}}
+.clock-orb{
+  position:absolute;width:240px;height:240px;border:1px solid #f4d58d20;
+  border-radius:50%;animation:orbit 30s linear infinite;
+}
+.clock-orb:before,.clock-orb:after{
+  content:"";position:absolute;width:8px;height:8px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 20px var(--gold);
+}
+.clock-orb:before{top:20px;left:40px}
+.clock-orb:after{bottom:25px;right:30px}
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+.app{
+  position:relative;z-index:2;
+  height:100dvh;min-height:500px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:15px;
+}
+.topbar{
+  width:min(700px,100%);display:flex;
+  justify-content:space-between;align-items:center;
+  margin-bottom:13px;
+}
+.brand{
+  font-family:'Cinzel',serif;font-size:11px;
+  letter-spacing:3px;color:var(--gold);
+}
+.counter{font-size:11px;color:#c9b9df;letter-spacing:1px}
+.progress{
+  width:min(700px,100%);height:3px;
+  background:#ffffff16;border-radius:20px;
+  overflow:hidden;margin-bottom:15px;
+}
+.progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--purple),var(--gold),var(--pink));
+  transition:width .5s ease;
+}
+.stage{
+  width:min(700px,100%);
+  height:min(690px,calc(100dvh - 100px));
+  min-height:0;
+  position:relative;
+  perspective:1300px;
+}
+.scene{
+  position:absolute;inset:0;
+  display:none;align-items:center;justify-content:center;
+  overflow-y:auto;overflow-x:hidden;
+  padding:8px 10px 14px;
+  scrollbar-width:none;
+}
+.scene::-webkit-scrollbar{display:none}
+.scene.active{display:flex}
+.panel{
+  width:100%;max-width:620px;
+  position:relative;text-align:center;
+  padding:clamp(20px,4vw,42px);
+  border:1px solid #f4d58d35;
+  border-radius:25px;
+  background:linear-gradient(145deg,#ffffff0e,#ffffff04);
+  box-shadow:0 25px 90px #0006,inset 0 0 35px #c9a5ff08;
+  backdrop-filter:blur(18px);
+}
+.panel:before{
+  content:"";position:absolute;inset:8px;
+  border:1px solid #f4d58d18;border-radius:19px;
+  pointer-events:none;
+}
+.eyebrow{
+  color:var(--gold);font-family:'Cinzel',serif;
+  letter-spacing:3px;font-size:10px;margin-bottom:16px;
+}
+h1,h2{
+  font-family:'Cinzel',serif;color:var(--cream);
+  line-height:1.35;
+}
+h1{font-size:clamp(28px,6vw,47px)}
+h2{font-size:clamp(23px,4.5vw,34px)}
+p{
+  color:#d9cde9;line-height:1.8;
+  font-size:14px;margin-top:14px;
+}
+.gold{color:var(--gold)}
+.purple{color:#c4a9ff}
+.hero-symbol{
+  width:130px;height:130px;margin:0 auto 22px;
+  border-radius:50%;display:grid;place-items:center;
+  font-size:62px;
+  border:1px solid #f4d58d80;
+  background:radial-gradient(circle,#f4d58d26,#a88cff12 60%,transparent);
+  box-shadow:0 0 55px #d4a9ff22,inset 0 0 25px #f4d58d20;
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-13px) rotateY(15deg)}}
+.clock{
+  width:145px;height:145px;border-radius:50%;
+  margin:0 auto 24px;position:relative;
+  border:3px solid #f4d58d;
+  box-shadow:0 0 25px #f4d58d38,inset 0 0 20px #f4d58d18;
+  background:radial-gradient(circle,#35254f,#171127);
+}
+.clock:before{
+  content:"";position:absolute;width:8px;height:8px;
+  background:var(--gold);border-radius:50%;
+  left:calc(50% - 4px);top:calc(50% - 4px);z-index:3;
+}
+.hand{
+  position:absolute;bottom:50%;left:50%;
+  transform-origin:bottom;
+  border-radius:10px;background:var(--gold);
+}
+.hour{width:4px;height:38px;transform:translateX(-50%) rotate(35deg)}
+.minute{width:3px;height:53px;transform:translateX(-50%) rotate(130deg)}
+.clock-number{
+  position:absolute;font-family:'Cinzel',serif;
+  font-size:12px;color:var(--gold);
+}
+.n12{top:8px;left:50%;transform:translateX(-50%)}
+.n3{right:10px;top:50%;transform:translateY(-50%)}
+.n6{bottom:8px;left:50%;transform:translateX(-50%)}
+.n9{left:10px;top:50%;transform:translateY(-50%)}
+
+.btn{
+  border:1px solid #f4d58d80;
+  color:#20142a;background:linear-gradient(110deg,#f4d58d,#fff0bd);
+  border-radius:50px;padding:13px 25px;
+  font-weight:700;font-size:12px;letter-spacing:1px;
+  cursor:pointer;margin:20px 5px 0;
+  box-shadow:0 8px 28px #f4d58d22;
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #f4d58d55}
+.btn.secondary{
+  background:#ffffff08;color:var(--cream);
+  border-color:#ffffff35;box-shadow:none;
+}
+.navigation{
+  width:min(700px,100%);
+  display:flex;justify-content:space-between;
+  align-items:center;margin-top:12px;
+}
+.navbtn{
+  padding:10px 18px;border-radius:30px;
+  border:1px solid #f4d58d45;
+  background:#ffffff0a;color:var(--cream);
+  font-size:12px;cursor:pointer;
+}
+.navbtn:disabled{opacity:.2;cursor:not-allowed}
+.navhint{font-size:10px;color:#a99bbf;letter-spacing:1px}
+
+.portal{
+  width:170px;height:170px;margin:0 auto 20px;
+  border-radius:50%;position:relative;
+  display:grid;place-items:center;
+  border:2px solid var(--gold);
+  box-shadow:0 0 0 9px #f4d58d10,0 0 0 20px #a88cff0c,0 0 45px #f4d58d35;
+  animation:portalPulse 3s ease-in-out infinite;
+}
+.portal:before,.portal:after{
+  content:"";position:absolute;inset:-12px;
+  border:1px dashed #f4d58d88;border-radius:50%;
+  animation:orbit 12s linear infinite;
+}
+.portal:after{inset:-25px;animation-direction:reverse;opacity:.5}
+@keyframes portalPulse{50%{transform:scale(1.05);box-shadow:0 0 0 15px #f4d58d10,0 0 0 30px #a88cff0c,0 0 65px #f4d58d55}}
+.portal span{font-size:64px}
+
+.quote-box{
+  min-height:160px;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;
+  border-radius:20px;padding:24px;
+  background:linear-gradient(130deg,#a88cff12,#f4d58d0d);
+  border:1px solid #c6a7ff38;
+}
+.quote-mark{font-family:'Playfair Display',serif;font-size:55px;color:var(--gold);line-height:1}
+.quote-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(17px,3.5vw,23px);
+  color:#fff0d4;line-height:1.7;font-style:italic;
+}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.dot{width:7px;height:7px;border-radius:50%;background:#ffffff35}
+.dot.selected{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+.memory-ring{
+  width:190px;height:190px;margin:20px auto;
+  position:relative;border:1px solid #f4d58d80;border-radius:50%;
+  animation:orbit 25s linear infinite;
+}
+.memory-ring span{
+  position:absolute;width:47px;height:47px;
+  border-radius:50%;display:grid;place-items:center;
+  background:#33264c;border:1px solid #f4d58d70;
+  font-size:23px;box-shadow:0 0 20px #c6a7ff25;
+}
+.memory-ring span:nth-child(1){top:-20px;left:70px}
+.memory-ring span:nth-child(2){right:-18px;top:65px}
+.memory-ring span:nth-child(3){bottom:-18px;left:70px}
+.memory-ring span:nth-child(4){left:-18px;top:65px}
+.memory-center{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:'Cinzel',serif;color:var(--gold);
+  font-size:12px;letter-spacing:2px;
+}
+
+.question{
+  font-family:'Playfair Display',serif;font-size:20px;
+  color:#fff0d4;line-height:1.5;margin:12px 0 20px;
+}
+.answers{display:grid;gap:10px;text-align:left}
+.answer{
+  border:1px solid #ffffff28;background:#ffffff08;
+  color:#e7dced;padding:13px 15px;border-radius:13px;
+  cursor:pointer;font-size:13px;transition:.25s;
+}
+.answer:hover{border-color:#f4d58d;transform:translateX(4px)}
+.answer.correct{background:#3c8b6140;border-color:#85e3a5;color:#d5ffe0}
+.answer.wrong{background:#a63e5a35;border-color:#ff9bb5}
+.answer:disabled{cursor:default}
+.feedback{min-height:25px;color:var(--gold);font-size:12px;margin-top:14px}
+.quiz-progress{font-size:11px;color:#bba9d4;margin-top:12px}
+
+.letter{
+  text-align:left;padding:22px;
+  border-radius:18px;border:1px solid #f4d58d35;
+  background:linear-gradient(135deg,#f4d58d0b,#a88cff0d);
+}
+.letter p{margin:0 0 13px;font-size:14px}
+.letter .sign{color:var(--gold);font-family:'Playfair Display',serif;font-size:18px}
+
+.chest-wrap{perspective:1000px;margin:25px auto 10px}
+.chest{
+  width:150px;height:115px;margin:auto;position:relative;
+  cursor:pointer;transform-style:preserve-3d;
+  transition:transform 1s;
+}
+.chest-base{
+  position:absolute;bottom:0;width:150px;height:78px;
+  border-radius:10px 10px 17px 17px;
+  background:linear-gradient(90deg,#78421d,#d99b45,#81441d);
+  border:3px solid #f4d58d;
+  box-shadow:0 15px 30px #0006;
+}
+.chest-lid{
+  position:absolute;top:0;width:150px;height:53px;
+  border-radius:75px 75px 5px 5px;
+  background:linear-gradient(90deg,#82451d,#e4ad58,#82451d);
+  border:3px solid #f4d58d;transform-origin:top;
+  transition:transform .8s;z-index:2;
+}
+.chest-lock{
+  position:absolute;z-index:3;left:64px;top:48px;
+  width:23px;height:28px;border-radius:6px;
+  background:linear-gradient(90deg,#ffe6a1,#b77a25);
+}
+.chest.open .chest-lid{transform:rotateX(115deg)}
+.gift-message{
+  opacity:0;transform:translateY(12px);
+  transition:.7s;color:var(--gold);
+  font-family:'Playfair Display',serif;font-size:20px;
+  line-height:1.6;
+}
+.gift-message.show{opacity:1;transform:translateY(0)}
+.countdown{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:9px;margin:25px 0;
+}
+.timebox{
+  border:1px solid #f4d58d4d;
+  border-radius:15px;padding:15px 5px;
+  background:#ffffff08;
+}
+.timebox strong{
+  display:block;font-family:'Cinzel',serif;
+  font-size:clamp(20px,5vw,31px);color:var(--gold);
+}
+.timebox small{font-size:9px;color:#cbb9e0;letter-spacing:1px}
+.final-glow{
+  font-size:55px;margin:15px 0;
+  animation:float 3s ease-in-out infinite;
+}
+.confetti{
+  position:fixed;z-index:10;pointer-events:none;
+  width:7px;height:13px;top:-20px;
+  animation:fall 3.5s linear forwards;
+}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(900deg);opacity:0}}
+
+.scene.enter{
+  display:flex;
+  animation:portalEnter .8s cubic-bezier(.2,.8,.2,1) both;
+}
+.scene.leave{
+  display:flex;
+  animation:portalLeave .35s ease-in both;
+}
+@keyframes portalEnter{
+  from{opacity:0;transform:translateZ(-180px) rotateY(24deg) scale(.82);filter:blur(8px)}
+  to{opacity:1;transform:translateZ(0) rotateY(0) scale(1);filter:blur(0)}
+}
+@keyframes portalLeave{
+  to{opacity:0;transform:translateZ(160px) rotateY(-18deg) scale(1.08);filter:blur(6px)}
+}
+
+@media(max-width:520px){
+  .app{padding:10px}
+  .stage{height:calc(100dvh - 95px)}
+  .panel{padding:23px 17px}
+  .hero-symbol{width:105px;height:105px;font-size:48px}
+  .portal{width:135px;height:135px}
+  .portal span{font-size:50px}
+  .memory-ring{width:155px;height:155px}
+  .memory-ring span:nth-child(1){left:54px}
+  .memory-ring span:nth-child(3){left:54px}
+  .memory-ring span:nth-child(2){top:52px}
+  .memory-ring span:nth-child(4){top:52px}
+  .countdown{gap:5px}
+  .timebox{padding:12px 3px}
+  .navbtn{padding:9px 14px}
+}
+@media(max-height:650px){
+  .app{padding:7px}
+  .topbar{margin-bottom:7px}
+  .progress{margin-bottom:7px}
+  .stage{height:calc(100dvh - 85px)}
+  .panel{padding:17px}
+  .hero-symbol{width:80px;height:80px;font-size:38px;margin-bottom:12px}
+  .clock{width:110px;height:110px;margin-bottom:12px}
+  .portal{width:115px;height:115px}
+  .portal span{font-size:42px}
+  p{margin-top:8px;line-height:1.55}
+  .btn{margin-top:12px;padding:10px 20px}
+}
+</style>
+</head>
+
+<body>
+<div id="universe"></div>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">✦ THE TIME MUSEUM ✦</div>
+    <div class="counter" id="counter">01 / 07</div>
+  </div>
+
+  <div class="progress"><div class="progress-fill" id="progress"></div></div>
+
+  <main class="stage">
+
+    <!-- SCREEN 1 -->
+    <section class="scene active">
+      <div class="panel">
+        <div class="eyebrow">A MAGICAL PLACE FOR YOU</div>
+        <div class="clock">
+          <span class="clock-number n12">XII</span>
+          <span class="clock-number n3">III</span>
+          <span class="clock-number n6">VI</span>
+          <span class="clock-number n9">IX</span>
+          <div class="hand hour"></div>
+          <div class="hand minute"></div>
+        </div>
+        <h1>Welcome to<br><span class="gold">Chinni’s Time Museum</span></h1>
+        <p>Some moments deserve to be celebrated. Some people deserve a little extra happiness. Today, this magical place is all yours.</p>
+        <button class="btn" onclick="nextScene()">ENTER THE MUSEUM ✦</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2 -->
+    <section class="scene">
+      <div class="panel">
+        <div class="eyebrow">BEYOND THE CLOCK</div>
+        <div class="portal"><span>⌛</span></div>
+        <h2>Time moves forward,<br><span class="gold">but friendship grows.</span></h2>
+        <p>Every new day brings a new chance to smile, learn, explore and create moments worth remembering.</p>
+        <p>And I hope your journey is always filled with reasons to be happy.</p>
+      </div>
+    </section>
+
+    <!-- SCREEN 3 -->
+    <section class="scene">
+      <div class="panel">
+        <div class="eyebrow">THREE LITTLE THOUGHTS</div>
+        <h2>Words from the <span class="gold">heart</span></h2>
+        <div class="quote-box">
+          <div class="quote-mark">“</div>
+          <div class="quote-text" id="quoteText"></div>
+        </div>
+        <div class="dots" id="quoteDots"></div>
+        <button class="btn secondary" onclick="nextQuote()">NEXT THOUGHT ✧</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4 -->
+    <section class="scene">
+      <div class="panel">
+        <div class="eyebrow">A LITTLE FRIENDSHIP CHALLENGE</div>
+        <h2>How well do you know <span class="gold">my wishes?</span></h2>
+        <div class="memory-ring">
+          <span>🌟</span><span>💜</span><span>🦋</span><span>✨</span>
+          <div class="memory-center">FRIENDSHIP</div>
+        </div>
+        <div class="question" id="question"></div>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="quiz-progress" id="quizProgress">Question 1 of 3</div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5 -->
+    <section class="scene">
+      <div class="panel">
+        <div class="eyebrow">A LETTER FOR YOU</div>
+        <div class="hero-symbol">💌</div>
+        <h2>One thing I want you to <span class="gold">remember</span></h2>
+        <div class="letter">
+          <p>Chinni, I hope you always give yourself the same care and kindness that you give to others.</p>
+          <p>Never feel that you have to handle every difficult moment alone. You can always talk to me honestly, without hiding what is on your mind.</p>
+          <p>Take your decisions calmly, trust your own thoughts, and never let anyone make you feel less than you are.</p>
+          <p>And please, eat on time, take care of your health and give yourself enough rest. Your happiness matters.</p>
+          <p class="sign">Your Best Friend, Nani ♡</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6 -->
+    <section class="scene">
+      <div class="panel">
+        <div class="eyebrow">A MYSTERY WAITING FOR YOU</div>
+        <h2>A little <span class="gold">treasure</span></h2>
+        <p>There is something inside this chest. Tap it and see what this little museum has saved for you.</p>
+        <div class="chest-wrap">
+          <div class="chest" id="chest" onclick="openChest()">
+            <div class="chest-lid"></div>
+            <div class="chest-base"></div>
+            <div class="chest-lock"></div>
+          </div>
+        </div>
+        <div class="gift-message" id="giftMessage">
+          ✨ Your greatest treasure is being yourself. Never forget how special, capable and wonderful you are. ✨
+        </div>
+        <button class="btn secondary" onclick="openChest()">OPEN YOUR TREASURE ♡</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 7 -->
+    <section class="scene">
+      <div class="panel">
+        <div class="eyebrow">THE SPECIAL DAY IS GETTING CLOSER</div>
+        <div class="final-glow">🎂</div>
+        <h2>Counting down to<br><span class="gold">26 December 2026</span></h2>
+        <p>A little more time until your special day arrives, Chinni!</p>
+        <div class="countdown">
+          <div class="timebox"><strong id="days">00</strong><small>DAYS</small></div>
+          <div class="timebox"><strong id="hours">00</strong><small>HOURS</small></div>
+          <div class="timebox"><strong id="minutes">00</strong><small>MINUTES</small></div>
+          <div class="timebox"><strong id="seconds">00</strong><small>SECONDS</small></div>
+        </div>
+        <h2 class="gold">Advance Happy Birthday, Chinni! ♡</h2>
+        <p>May the days ahead bring you confidence, beautiful opportunities, peaceful moments and countless reasons to smile.</p>
+        <p class="gold">Your Best Friend, Nani ♡</p>
+        <button class="btn" onclick="celebrate()">MAKE A LITTLE MAGIC ✨</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="navigation">
+    <button class="navbtn" id="backBtn" onclick="prevScene()" disabled>← BACK</button>
+    <span class="navhint">A LITTLE SURPRISE JUST FOR YOU</span>
+    <button class="navbtn" id="nextBtn" onclick="nextScene()">NEXT →</button>
+  </div>
+</div>
+
+<script>
+/* STAR BACKGROUND */
+const universe=document.getElementById('universe');
+for(let i=0;i<90;i++){
+  const star=document.createElement('span');
+  star.className='star';
+  star.style.left=Math.random()*100+'%';
+  star.style.top=Math.random()*100+'%';
+  star.style.animationDelay=Math.random()*3+'s';
+  star.style.opacity=Math.random();
+  universe.appendChild(star);
+}
+for(let i=0;i<4;i++){
+  const orb=document.createElement('div');
+  orb.className='clock-orb';
+  orb.style.left=(Math.random()*90)+'%';
+  orb.style.top=(Math.random()*90)+'%';
+  orb.style.transform=`scale(${.4+Math.random()*.8})`;
+  universe.appendChild(orb);
+}
+
+/* NAVIGATION */
+const scenes=[...document.querySelectorAll('.scene')];
+let current=0;
+let transitioning=false;
+
+function updateNavigation(){
+  document.getElementById('counter').textContent=
+    String(current+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
+  document.getElementById('progress').style.width=
+    ((current+1)/scenes.length*100)+'%';
+  document.getElementById('backBtn').disabled=current===0;
+  document.getElementById('nextBtn').disabled=current===scenes.length-1;
+  document.getElementById('nextBtn').textContent=
+    current===scenes.length-1?'FINISHED':'NEXT →';
+}
+
+function showScene(index){
+  if(transitioning||index<0||index>=scenes.length||index===current)return;
+  transitioning=true;
+  const oldScene=scenes[current];
+  const newScene=scenes[index];
+
+  oldScene.classList.remove('active');
+  oldScene.classList.add('leave');
+
+  setTimeout(()=>{
+    oldScene.classList.remove('leave');
+    oldScene.style.display='none';
+    newScene.style.display='flex';
+    newScene.classList.add('enter');
+    newScene.classList.add('active');
+    current=index;
+    updateNavigation();
+
+    setTimeout(()=>{
+      newScene.classList.remove('enter');
+      transitioning=false;
+    },850);
+  },350);
+}
+function nextScene(){showScene(current+1)}
+function prevScene(){showScene(current-1)}
+updateNavigation();
+
+/* QUOTES */
+const quotes=[
+  "I hope you always find people who celebrate your success as happily as you celebrate theirs.",
+  "May your confidence grow with every challenge, and may your smile never depend on someone else's approval.",
+  "The world has many beautiful places to see, but never forget to make time for the little things that make your heart happy."
+];
+let quoteIndex=0;
+function renderQuote(){
+  document.getElementById('quoteText').textContent=quotes[quoteIndex];
+  document.getElementById('quoteDots').innerHTML=
+    quotes.map((q,i)=>`<span class="dot ${i===quoteIndex?'selected':''}"></span>`).join('');
+}
+function nextQuote(){
+  quoteIndex=(quoteIndex+1)%quotes.length;
+  renderQuote();
+}
+renderQuote();
+
+/* QUIZ */
+const questions=[
+  {
+    q:"If you are nervous about trying something new, what would I encourage you to do?",
+    a:["Avoid it until everything feels perfect","Give it a try, even if you feel a little nervous","Let someone else decide for you"],
+    correct:1
+  },
+  {
+    q:"What would I want you to remember when someone criticises your choices?",
+    a:["Every opinion must control your decision","You should stop doing what you enjoy","Listen thoughtfully, but make your own decision"],
+    correct:2
+  },
+  {
+    q:"What would make me happy when you have a difficult day?",
+    a:["You telling me honestly how you feel","You pretending everything is fine","You keeping every worry to yourself"],
+    correct:0
+  }
+];
+let quizIndex=0;
+let quizAnswered=false;
+
+function renderQuestion(){
+  const q=questions[quizIndex];
+  quizAnswered=false;
+  document.getElementById('question').textContent=q.q;
+  document.getElementById('feedback').textContent='';
+  document.getElementById('quizProgress').textContent=
+    `Question ${quizIndex+1} of ${questions.length}`;
+  const container=document.getElementById('answers');
+  container.innerHTML='';
+  q.a.forEach((answer,index)=>{
+    const button=document.createElement('button');
+    button.className='answer';
+    button.textContent=answer;
+    button.addEventListener('click',()=>chooseAnswer(index));
+    container.appendChild(button);
+  });
+}
+function chooseAnswer(index){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  const q=questions[quizIndex];
+  const buttons=[...document.querySelectorAll('.answer')];
+  buttons.forEach((button,i)=>{
+    button.disabled=true;
+    if(i===q.correct)button.classList.add('correct');
+    else if(i===index)button.classList.add('wrong');
+  });
+  document.getElementById('feedback').textContent=
+    index===q.correct
+      ?"Exactly! Keep believing in yourself. ♡"
+      :"A little reminder: always choose what helps you grow. ♡";
+
+  setTimeout(()=>{
+    if(quizIndex<questions.length-1){
+      quizIndex++;
+      renderQuestion();
+    }else{
+      document.getElementById('question').textContent=
+        "You made it through all three questions! ♡";
+      document.getElementById('answers').innerHTML=
+        '<div class="answer correct">A little friendship moment completed ✨</div>';
+      document.getElementById('feedback').textContent=
+        "Keep smiling, Chinni!";
+      document.getElementById('quizProgress').textContent="CHALLENGE COMPLETE";
+    }
+  },1200);
+}
+renderQuestion();
+
+/* TREASURE CHEST */
+let chestOpened=false;
+function openChest(){
+  if(chestOpened)return;
+  chestOpened=true;
+  document.getElementById('chest').classList.add('open');
+  document.getElementById('giftMessage').classList.add('show');
+  burst(45);
+}
+
+/* COUNTDOWN */
+function updateCountdown(){
+  const target=new Date('2026-12-26T00:00:00+05:30').getTime();
+  const now=Date.now();
+  let distance=Math.max(0,target-now);
+  const day=86400000,hour=3600000,minute=60000;
+  const d=Math.floor(distance/day);distance%=day;
+  const h=Math.floor(distance/hour);distance%=hour;
+  const m=Math.floor(distance/minute);
+  const s=Math.floor((distance%minute)/1000);
+  document.getElementById('days').textContent=String(d).padStart(2,'0');
+  document.getElementById('hours').textContent=String(h).padStart(2,'0');
+  document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+  document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* CELEBRATION */
+function burst(amount){
+  const colors=['#f4d58d','#c4a9ff','#ffb6d7','#ffffff','#9fe7d8'];
+  for(let i=0;i<amount;i++){
+    const piece=document.createElement('div');
+    piece.className='confetti';
+    piece.style.left=Math.random()*100+'%';
+    piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+    piece.style.setProperty('--x',(Math.random()*300-150)+'px');
+    piece.style.animationDuration=(2+Math.random()*2)+'s';
+    document.body.appendChild(piece);
+    setTimeout(()=>piece.remove(),4500);
+  }
+}
+function celebrate(){
+  burst(100);
+  const panel=scenes[6].querySelector('.panel');
+  panel.animate([
+    {transform:'scale(1)'},
+    {transform:'scale(1.035)'},
+    {transform:'scale(1)'}
+  ],{duration:750,easing:'ease-in-out'});
+}
+</script>
+</body>
+</html>
